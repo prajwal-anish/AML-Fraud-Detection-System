@@ -1,0 +1,30 @@
+# Python
+venv/
+backend/venv/
+backend/data/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.csv
+X_processed.csv
+random_10_rows.csv
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Env files
+.env
+
+# # ML Models (if large)
+# *.h5
+# *.pt
+# *.pth
+# *.pkl
+
+# System files
+.DS_Store
+Thumbs.db
+
+

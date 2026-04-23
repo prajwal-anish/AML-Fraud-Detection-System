@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --bg-0:   #04060f;
+  --bg-1:   #070c18;
+  --bg-2:   #0b1120;
+  --bg-3:   #101829;
+  --card:   rgba(255,255,255,0.028);
+  --border: rgba(255,255,255,0.065);
+  --cyan:   #00d4ff;
+  --cyan-d: #0099bb;
+  --purple: #a855f7;
+  --pink:   #ec4899;
+  --green:  #10b981;
+  --amber:  #f59e0b;
+  --red:    #ef4444;
+  --text-1: #e2e8f0;
+  --text-2: #94a3b8;
+  --text-3: #475569;
+  --text-4: #1e293b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-0);
+  color: var(--text-1);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: var(--bg-0); }
+::-webkit-scrollbar-thumb  { background: rgba(0,212,255,.25); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+/* ── Glass Card ────────────────────────────────────────────────────────────── */
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color .25s, box-shadow .25s;
+}
+.glass:hover {
+  border-color: rgba(0,212,255,.18);
+  box-shadow: 0 0 32px rgba(0,212,255,.04);
+}
+
+/* ── Gradient Text ─────────────────────────────────────────────────────────── */
+.grad-text {
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Grid Background ───────────────────────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,212,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.btn-cyan {
+  background: linear-gradient(135deg, var(--cyan), var(--cyan-d));
+  color: var(--bg-0);
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .2s;
+}
+.btn-cyan:hover  { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,212,255,.4); }
+.btn-cyan:active { transform: translateY(0); }
+
+/* ── Input ─────────────────────────────────────────────────────────────────── */
+.input {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-1);
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color .2s, box-shadow .2s;
+  width: 100%;
+}
+.input::placeholder { color: var(--text-3); }
+.input:focus {
+  border-color: var(--cyan);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,212,255,.1);
+}
+
+/* ── Nav Active ────────────────────────────────────────────────────────────── */
+.nav-active {
+  background: linear-gradient(90deg, rgba(0,212,255,.12), rgba(0,212,255,.03));
+  border-left: 2px solid var(--cyan);
+  color: var(--cyan) !important;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 999px;
+  font-size: 0.7rem; font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: .04em;
+}
+.badge-red    { background: rgba(239,68,68,.12);  color:#ef4444; border:1px solid rgba(239,68,68,.3); }
+.badge-amber  { background: rgba(245,158,11,.12); color:#f59e0b; border:1px solid rgba(245,158,11,.3); }
+.badge-green  { background: rgba(16,185,129,.12); color:#10b981; border:1px solid rgba(16,185,129,.3); }
+.badge-cyan   { background: rgba(0,212,255,.1);   color:#00d4ff; border:1px solid rgba(0,212,255,.25); }
+.badge-purple { background: rgba(168,85,247,.12); color:#a855f7; border:1px solid rgba(168,85,247,.3); }
+
+/* ── Table ─────────────────────────────────────────────────────────────────── */
+.tbl th {
+  font-size:.68rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--text-3);
+  padding:11px 14px; border-bottom:1px solid var(--border);
+  font-family:'Space Grotesk',sans-serif;
+  white-space:nowrap;
+}
+.tbl td {
+  padding:11px 14px; font-size:.83rem;
+  border-bottom:1px solid rgba(255,255,255,.025);
+  transition: background .15s;
+}
+.tbl tr:hover td { background: rgba(0,212,255,.022); }
+
+/* ── Scan Line ─────────────────────────────────────────────────────────────── */
+@keyframes scan { 0%{top:-2px} 100%{top:100vh} }
+.scan-line {
+  position:fixed; left:0; right:0; height:2px; pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,212,255,.35),transparent);
+  animation:scan 8s linear infinite; z-index:9999;
+}
+
+/* ── Shimmer Skeleton ──────────────────────────────────────────────────────── */
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+.shimmer {
+  background:linear-gradient(90deg,rgba(255,255,255,.03) 25%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.03) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.6s infinite;
+  border-radius:8px;
+}
+
+/* ── Alert Slide ───────────────────────────────────────────────────────────── */
+@keyframes alertIn { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:none} }
+.alert-in { animation:alertIn .35s ease-out; }
+
+/* ── Pulse Dot ─────────────────────────────────────────────────────────────── */
+@keyframes pulseDot {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.6;transform:scale(1.4)}
+}
+.pulse-dot { animation:pulseDot 1.8s ease-in-out infinite; }
